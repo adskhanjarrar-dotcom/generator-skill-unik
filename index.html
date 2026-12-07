@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generator Skill Unik</title>
+
+    <style>
+        body {
+            background-color: #2c3e50;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .kotak-mesin {
+            background-color: #34495e;
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #c0392b;
+        }
+
+        #hasilSkill {
+            color: #f1c40f;
+            margin-top: 20px;
+        }
+
+        #fotoSkill {
+            width: 100%;
+            max-width: 300px;
+            margin-top: 15px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="kotak-mesin">
+
+        <h1>🎮 Generator Skill Unik</h1>
+
+        <p>Masukkan namamu untuk menemukan skill tersembunyi!</p>
+
+        <input
+            type="text"
+            id="namaInput"
+            placeholder="Ketik namamu..."
+        >
+
+        <br>
+
+        <button onclick="cekSkill()">
+            Cek Sekarang!
+        </button>
+
+        <h2 id="hasilSkill">
+            Skill belum terdeteksi...
+        </h2>
+
+        <img
+            id="fotoSkill"
+            src="https://placehold.co/400x250?text=Your+Skill"
+            width="400"
+            alt="Gambar Skill"
+        >
+
+    </div>
+
+    <script>
+
+        function cekSkill() {
+
+            let nama = document.getElementById("namaInput").value;
+
+            if (nama.trim() === "") {
+                alert("Masukkan namamu dulu bro!");
+                return;
+            }
+
+            let daftarSkill = [
+                "Tendangan Petir",
+                "Kecepatan Kilat",
+                "Radar Wifi",
+                "Aroma Bensin",
+                "Sundulan Meteor"
+            ];
+
+            let daftarGambar = [
+                "https://placehold.co/400x250?text=Tendangan+Petir",
+                "https://placehold.co/400x250?text=Kecepatan+Kilat",
+                "https://placehold.co/400x250?text=Radar+Wifi",
+                "https://placehold.co/400x250?text=Aroma+Bensin",
+                "https://placehold.co/400x250?text=Sundulan+Meteor"
+            ];
+
+            let acak = Math.floor(Math.random() * daftarSkill.length);
+
+            let skillPilihan = daftarSkill[acak];
+
+            let gambarPilihan = daftarGambar[acak];
+
+            document.getElementById("hasilSkill").innerText =
+                nama + ", skill unikmu: " + skillPilihan;
+
+            document.getElementById("fotoSkill").src = gambarPilihan;
+
+        }
+
+    </script>
+
+</body>
+</html>
